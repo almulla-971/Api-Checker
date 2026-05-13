@@ -1,0 +1,202 @@
+# ⚡ API Manager
+
+> أداة ويب محلية لإدارة روابط الـ API — تصدير، اختبار، تنظيم
+
+---
+
+## 📋 المتطلبات
+
+| المتطلب | الإصدار الأدنى |
+|--------|--------------|
+| Python | 3.8 أو أحدث |
+| pip    | مثبّت مع Python |
+| متصفح  | Chrome / Firefox / Edge |
+
+---
+
+## 🪟 التشغيل على Windows
+
+### ✅ الطريقة السريعة (نقرة واحدة)
+
+```
+انقر مرتين على ملف:  run.bat
+```
+
+سيقوم الملف تلقائياً بـ:
+1. التحقق من وجود Python
+2. تثبيت المكتبات المطلوبة
+3. تشغيل الموقع وفتح المتصفح
+
+---
+
+### 🛠 الطريقة اليدوية (CMD أو PowerShell)
+
+**الخطوة 1 — تأكد من تثبيت Python:**
+```cmd
+python --version
+```
+إذا لم يظهر شيء، حمّل Python من: https://www.python.org/downloads/
+> ⚠️ عند التثبيت، تأكد من تفعيل خيار **"Add Python to PATH"**
+
+**الخطوة 2 — افتح CMD في مجلد المشروع:**
+```cmd
+cd C:\Users\YOUR_NAME\Downloads\api-manager
+```
+
+**الخطوة 3 — ثبّت المكتبات:**
+```cmd
+pip install flask openpyxl reportlab
+```
+
+**الخطوة 4 — شغّل الموقع:**
+```cmd
+python app.py
+```
+
+**الخطوة 5 — افتح المتصفح:**
+```
+http://localhost:5000
+```
+
+---
+
+### ❗ مشاكل شائعة على Windows
+
+| المشكلة | الحل |
+|---------|------|
+| `python` غير معروف | أعد تثبيت Python مع تفعيل "Add to PATH" |
+| `pip` غير معروف | نفّذ: `python -m pip install flask openpyxl reportlab` |
+| المنفذ 5000 مشغول | غيّر في `app.py` السطر الأخير إلى `port=5001` |
+| خطأ في الصلاحيات | شغّل CMD كـ Administrator |
+
+---
+
+## 🍎 التشغيل على macOS
+
+### ✅ الطريقة السريعة (Terminal)
+
+افتح **Terminal** (من Spotlight: `⌘ + Space` ثم اكتب Terminal) وشغّل:
+
+```bash
+cd ~/Downloads/api-manager
+chmod +x run_mac.sh
+./run_mac.sh
+```
+
+---
+
+### 🛠 الطريقة اليدوية
+
+**الخطوة 1 — تأكد من تثبيت Python:**
+```bash
+python3 --version
+```
+إذا لم يكن مثبّتاً:
+```bash
+# عبر Homebrew (موصى به)
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+brew install python
+```
+أو حمّله مباشرة من: https://www.python.org/downloads/
+
+**الخطوة 2 — انتقل لمجلد المشروع:**
+```bash
+cd ~/Downloads/api-manager
+```
+
+**الخطوة 3 — أنشئ بيئة افتراضية (اختياري لكن موصى به):**
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+
+**الخطوة 4 — ثبّت المكتبات:**
+```bash
+pip3 install flask openpyxl reportlab
+```
+
+**الخطوة 5 — شغّل الموقع:**
+```bash
+python3 app.py
+```
+
+**الخطوة 6 — افتح المتصفح:**
+```
+http://localhost:5000
+```
+
+أو مباشرة من Terminal:
+```bash
+open http://localhost:5000
+```
+
+---
+
+### ❗ مشاكل شائعة على macOS
+
+| المشكلة | الحل |
+|---------|------|
+| `python3: command not found` | ثبّت Python عبر Homebrew أو من الموقع الرسمي |
+| خطأ `externally-managed-environment` | استخدم بيئة افتراضية: `python3 -m venv venv && source venv/activate` |
+| المنفذ 5000 مشغول (AirPlay) | غيّر في `app.py` إلى `port=5001` — macOS يستخدم 5000 أحياناً |
+| خطأ في تثبيت `reportlab` | نفّذ: `pip3 install --upgrade pip` ثم أعد التثبيت |
+
+---
+
+## 📁 هيكل المشروع
+
+```
+api-manager/
+├── app.py                ← الخادم الرئيسي (Flask)
+├── run.bat               ← تشغيل سريع على Windows
+├── run_mac.sh            ← تشغيل سريع على macOS
+├── requirements.txt      ← قائمة المكتبات
+├── README.md             ← هذا الملف
+├── templates/
+│   └── index.html        ← واجهة الموقع
+└── data/
+    └── apis.json         ← قاعدة البيانات (تُنشأ تلقائياً)
+```
+
+---
+
+## ✨ المميزات
+
+- ➕ إضافة API واحد مع: الاسم، الرابط، الطريقة، الوصف، Headers، الفئة
+- 📦 إضافة متعددة عبر JSON أو روابط سريعة (سطر بسطر)
+- ✏️ تعديل وحذف أي API
+- 🧪 اختبار الـ API مباشرة مع عرض كود الاستجابة والوقت
+- 🧪 اختبار الكل دفعة واحدة
+- 📋 نسخ الرابط بنقرة
+- 🔍 تصفية حسب الفئة أو الطريقة أو البحث النصي
+- 📤 تصدير التقارير بـ 3 صيغ × 3 فلاتر:
+  - 📄 PDF — جدول للطباعة
+  - 📊 Excel (XLSX) — ورقتان: ملخص + بيانات
+  - 📝 Markdown — مثالي لـ GitHub
+- 💾 حفظ البيانات محلياً في `data/apis.json`
+
+---
+
+## 🔧 المكتبات المستخدمة
+
+| المكتبة | الاستخدام |
+|--------|----------|
+| `flask` | الخادم والـ API |
+| `openpyxl` | تصدير Excel |
+| `reportlab` | تصدير PDF |
+
+تثبيت الكل دفعة واحدة:
+```bash
+pip install flask openpyxl reportlab
+# أو
+pip install -r requirements.txt
+```
+
+---
+
+## 🛑 إيقاف الموقع
+
+في نافذة الـ Terminal أو CMD:
+```
+Ctrl + C
+```
